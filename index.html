@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#07120d"/>
+<meta name="description" content="Estatuto dos Militares do Maranhão — arts. 121 a 123. Lei seca imersiva para o Curso Prof. Thiago Oliveira, focado na PMMA."/>
+<title>PMMA • Estatuto dos Militares • Arts. 121 a 123</title>
+<style>
+    :root {
+      color-scheme: dark;
+      --bg: #06100c;
+      --bg-2: #0a1711;
+      --surface: rgba(18, 38, 28, .80);
+      --surface-solid: #10261c;
+      --surface-2: #173326;
+      --surface-3: #1e4030;
+      --text: #f5f3ea;
+      --muted: #b9c7be;
+      --line: rgba(238, 231, 201, .15);
+      --gold: #e8bd58;
+      --gold-2: #ffdf88;
+      --green: #57d38c;
+      --green-2: #b4f2cb;
+      --red: #ff827e;
+      --blue: #7bc6ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.36);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --header-h: 72px;
+      --sidebar-w: 286px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f0e7;
+      --bg-2: #e8ecdf;
+      --surface: rgba(255,255,255,.86);
+      --surface-solid: #ffffff;
+      --surface-2: #eef5ec;
+      --surface-3: #e1eee5;
+      --text: #15221b;
+      --muted: #58665d;
+      --line: rgba(28, 55, 39, .15);
+      --gold: #9b6c00;
+      --gold-2: #7b5500;
+      --green: #167a43;
+      --green-2: #245c3a;
+      --red: #a73232;
+      --blue: #1a5f91;
+      --shadow: 0 22px 65px rgba(31, 51, 39, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 18px); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(87,211,140,.13), transparent 31rem),
+        radial-gradient(circle at 88% 10%, rgba(232,189,88,.11), transparent 27rem),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+      z-index: -1;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: rgba(232,189,88,.34); color: var(--text); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 9999;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #142017;
+      font-weight: 900;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .topbar-inner {
+      width: min(100% - 28px, 1500px);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #0d1a12;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 8px 24px rgba(232,189,88,.22);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display:block; font-size: .92rem; letter-spacing:.05em; text-transform:uppercase; }
+    .brand-copy small { display:block; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .top-progress {
+      margin-left: auto;
+      min-width: 180px;
+      max-width: 290px;
+      width: 22vw;
+      display: grid;
+      gap: 5px;
+    }
+    .top-progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.74rem; }
+    .progress-track { height: 6px; border-radius:999px; background:var(--line); overflow:hidden; }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--gold)); border-radius:999px; transition:width .18s ease; }
+
+    .toolbar { display:flex; gap:8px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      cursor:pointer;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .icon-btn:hover { transform:translateY(-2px); border-color:rgba(232,189,88,.5); background:var(--surface-2); }
+    .icon-btn svg { width:20px; height:20px; }
+
+    .shell {
+      width: min(100% - 28px, 1500px);
+      margin: 0 auto;
+      padding-top: calc(var(--header-h) + 22px);
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      height: calc(100vh - var(--header-h) - 36px);
+      overflow:auto;
+      padding: 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .sidebar::-webkit-scrollbar { width:8px; }
+    .sidebar::-webkit-scrollbar-thumb { background:var(--line); border-radius:999px; }
+    .sidebar-label { color:var(--gold); font-size:.72rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .sidebar h2 { margin:6px 0 14px; font-size:1.14rem; }
+    .search-wrap { position:relative; margin-bottom:14px; }
+    .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted); }
+    .search-input {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--surface-solid);
+      color:var(--text);
+      padding:10px 12px 10px 37px;
+      outline:none;
+    }
+    .search-input:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.1); }
+    .nav-list { list-style:none; padding:0; margin:0; display:grid; gap:5px; }
+    .nav-link {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:9px 10px;
+      border-radius:11px;
+      text-decoration:none;
+      color:var(--muted);
+      font-size:.88rem;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+    .nav-link::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--line); flex:0 0 auto; }
+    .nav-link:hover { color:var(--text); background:var(--surface-2); }
+    .nav-link.active { color:var(--text); background:linear-gradient(90deg,rgba(87,211,140,.14),rgba(232,189,88,.08)); border-color:rgba(87,211,140,.25); }
+    .nav-link.active::before { background:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.12); }
+    .sidebar-footer { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .kbd { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; background:var(--surface-solid); font-size:.7rem; font-weight:800; }
+
+    main { min-width:0; padding-bottom:100px; }
+    .section { scroll-margin-top: calc(var(--header-h) + 16px); margin-bottom:28px; }
+    .panel {
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      background:var(--surface);
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel-body { padding:clamp(22px,4vw,44px); }
+
+    .hero {
+      position:relative;
+      min-height:640px;
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:-20%;
+      z-index:-3;
+      background:
+        radial-gradient(circle at 72% 26%, rgba(232,189,88,.22), transparent 20rem),
+        radial-gradient(circle at 28% 48%, rgba(87,211,140,.18), transparent 24rem),
+        conic-gradient(from 210deg at 70% 56%, transparent, rgba(87,211,140,.10), transparent 38%);
+      animation:drift 18s linear infinite alternate;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      background:
+        linear-gradient(90deg, color-mix(in srgb,var(--surface-solid) 96%,transparent) 0 51%, transparent 82%),
+        repeating-linear-gradient(132deg, transparent 0 40px, rgba(255,255,255,.018) 40px 41px);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.06fr .94fr; gap:26px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--gold-2); text-transform:uppercase; letter-spacing:.15em; font-size:.72rem; font-weight:900; }
+    .eyebrow::before { content:""; width:28px; height:2px; background:var(--gold); }
+    .hero h1 { margin:14px 0 14px; max-width:830px; font-size:clamp(2.65rem,6vw,5.9rem); line-height:.94; letter-spacing:-.058em; }
+    .hero h1 span { color:var(--gold); }
+    .hero-lead { max-width:760px; font-size:clamp(1rem,1.4vw,1.22rem); color:var(--muted); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:26px; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:46px;
+      padding:0 18px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      cursor:pointer;
+      font-weight:850;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#172015; border-color:transparent; box-shadow:0 13px 32px rgba(232,189,88,.2); }
+    .btn-secondary { background:var(--surface-solid); }
+    .btn svg { width:18px; height:18px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(0,0,0,.08); font-size:.78rem; color:var(--muted); }
+    .pill b { color:var(--text); }
+    .credit-line { margin-top:18px; color:var(--muted); font-size:.82rem; }
+    .credit-line strong { color:var(--gold-2); }
+
+    .soldier-stage {
+      position:relative;
+      min-height:510px;
+      display:grid;
+      place-items:center;
+    }
+    .soldier-stage::before {
+      content:"";
+      position:absolute;
+      width:min(470px,94%);
+      aspect-ratio:1;
+      border-radius:50%;
+      border:1px solid rgba(232,189,88,.22);
+      box-shadow:0 0 0 42px rgba(87,211,140,.035), 0 0 0 84px rgba(232,189,88,.022);
+    }
+    .soldier-svg { width:min(500px,100%); height:auto; position:relative; z-index:2; filter:drop-shadow(0 35px 34px rgba(0,0,0,.35)); }
+    .hero-badge {
+      position:absolute;
+      z-index:3;
+      min-width:145px;
+      padding:11px 13px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:color-mix(in srgb,var(--surface-solid) 90%,transparent);
+      box-shadow:0 14px 35px rgba(0,0,0,.22);
+      backdrop-filter:blur(14px);
+      font-size:.78rem;
+    }
+    .hero-badge strong { display:block; color:var(--gold-2); font-size:.9rem; }
+    .hero-badge.b1 { top:10%; left:0; }
+    .hero-badge.b2 { top:31%; right:0; }
+    .hero-badge.b3 { bottom:18%; left:1%; }
+    .hero-badge.b4 { right:2%; bottom:5%; }
+
+    .section-heading { display:grid; gap:7px; margin-bottom:22px; }
+    .section-heading .index { color:var(--gold); font-weight:950; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
+    .section-heading h2 { margin:0; font-size:clamp(1.8rem,3.3vw,3rem); line-height:1.05; letter-spacing:-.035em; }
+    .section-heading p { margin:0; max-width:820px; color:var(--muted); }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .card {
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface-solid);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--gold),var(--green)); opacity:.72; }
+    .card-icon { width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); margin-bottom:14px; color:var(--gold-2); font-weight:950; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); }
+    .card .micro { margin-top:12px; font-size:.78rem; color:var(--green-2); font-weight:800; }
+
+    .law-box {
+      position:relative;
+      padding:28px 26px 26px 30px;
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(232,189,88,.28);
+      background:linear-gradient(135deg,rgba(232,189,88,.10),transparent 50%),var(--surface-solid);
+      font-family:var(--serif);
+      font-size:clamp(1rem,1.6vw,1.16rem);
+      line-height:1.78;
+    }
+    .law-box::before { content:"LEI SECA"; position:absolute; top:0; right:18px; transform:translateY(-50%); padding:5px 10px; border-radius:999px; background:var(--gold); color:#132016; font-family:var(--font); font-size:.67rem; font-weight:950; letter-spacing:.12em; }
+    .law-box mark { background:rgba(232,189,88,.21); color:inherit; padding:0 .18em; border-radius:.2em; }
+    .law-note { margin-top:10px; color:var(--muted); font-family:var(--font); font-size:.78rem; font-style:italic; }
+
+    .callout {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:13px;
+      align-items:start;
+      padding:17px 18px;
+      border-radius:15px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+    }
+    .callout + .callout { margin-top:10px; }
+    .callout-icon { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:rgba(232,189,88,.12); color:var(--gold-2); font-weight:950; }
+    .callout h3 { margin:0 0 4px; font-size:.96rem; }
+    .callout p { margin:0; color:var(--muted); font-size:.9rem; }
+    .callout.alert { border-color:rgba(255,130,126,.28); }
+    .callout.alert .callout-icon { color:var(--red); background:rgba(255,130,126,.12); }
+    .callout.success { border-color:rgba(87,211,140,.28); }
+    .callout.success .callout-icon { color:var(--green); background:rgba(87,211,140,.12); }
+
+    .formula {
+      margin-top:16px;
+      padding:18px;
+      border-radius:15px;
+      border:1px dashed rgba(232,189,88,.42);
+      background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.07));
+      text-align:center;
+      font-weight:950;
+      letter-spacing:.02em;
+    }
+
+    .compare {
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .compare-card { padding:22px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .compare-card h3 { margin:0 0 7px; }
+    .compare-card p { color:var(--muted); margin:0; }
+    .compare-card .tag { display:inline-flex; margin-bottom:12px; padding:5px 8px; border-radius:999px; background:rgba(87,211,140,.1); color:var(--green-2); font-size:.7rem; font-weight:900; text-transform:uppercase; letter-spacing:.12em; }
+    .compare-card.gold .tag { background:rgba(232,189,88,.12); color:var(--gold-2); }
+    .compare-vs { align-self:center; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); font-weight:950; color:var(--gold); }
+
+    .timeline { position:relative; display:grid; gap:12px; }
+    .timeline::before { content:""; position:absolute; left:18px; top:18px; bottom:18px; width:2px; background:linear-gradient(var(--gold),var(--green)); opacity:.55; }
+    .timeline-item { position:relative; display:grid; grid-template-columns:38px 1fr; gap:13px; align-items:start; }
+    .timeline-dot { width:38px; height:38px; z-index:1; border-radius:12px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--gold); font-weight:950; }
+    .timeline-content { padding:14px 16px; border:1px solid var(--line); border-radius:15px; background:var(--surface-solid); }
+    .timeline-content h3 { margin:0 0 4px; font-size:.98rem; }
+    .timeline-content p { margin:0; color:var(--muted); font-size:.88rem; }
+
+    .case-study {
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(87,211,140,.08),rgba(232,189,88,.06)),var(--surface-solid);
+      overflow:hidden;
+    }
+    .case-head { padding:22px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
+    .case-head h3 { margin:0 0 5px; font-size:1.35rem; }
+    .case-head p { margin:0; color:var(--muted); }
+    .case-tag { flex:0 0 auto; padding:7px 10px; border-radius:999px; background:rgba(232,189,88,.11); color:var(--gold-2); font-size:.74rem; font-weight:900; }
+    .case-body { padding:22px 24px; }
+
+    .scenario-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .scenario-btn {
+      text-align:left;
+      min-height:110px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:var(--surface-solid);
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .scenario-btn:hover, .scenario-btn.active { transform:translateY(-2px); border-color:var(--gold); background:linear-gradient(135deg,rgba(232,189,88,.10),rgba(87,211,140,.06)),var(--surface-solid); }
+    .scenario-btn strong { display:block; color:var(--gold-2); margin-bottom:5px; }
+    .scenario-btn span { color:var(--muted); font-size:.86rem; }
+    .scenario-result { margin-top:14px; min-height:126px; padding:20px; border-radius:17px; border:1px solid var(--line); background:var(--surface-2); }
+    .scenario-result small { color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.13em; }
+    .scenario-result h3 { margin:8px 0 6px; }
+    .scenario-result p { margin:0; color:var(--muted); }
+
+    details { border:1px solid var(--line); border-radius:14px; background:var(--surface-solid); overflow:hidden; }
+    details + details { margin-top:10px; }
+    summary { cursor:pointer; list-style:none; padding:15px 17px; font-weight:850; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:var(--surface-2); color:var(--gold); transition:transform .18s ease; }
+    details[open] summary::after { transform:rotate(45deg); }
+    .details-content { padding:0 17px 17px; color:var(--muted); }
+
+    .cheat-table { width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .cheat-table th, .cheat-table td { padding:13px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    .cheat-table th { background:var(--surface-2); font-size:.75rem; text-transform:uppercase; letter-spacing:.11em; color:var(--gold-2); }
+    .cheat-table td { background:var(--surface-solid); font-size:.88rem; }
+    .cheat-table tr:last-child td { border-bottom:0; }
+
+    .quiz-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .score { display:flex; align-items:center; gap:10px; padding:8px 11px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); font-size:.82rem; }
+    .score strong { color:var(--gold); }
+    .quiz-list { display:grid; gap:13px; }
+    .quiz-item { border:1px solid var(--line); border-radius:17px; background:var(--surface-solid); padding:18px; }
+    .quiz-q { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; }
+    .quiz-num { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); font-weight:950; color:var(--gold); }
+    .quiz-q p { margin:0; font-weight:750; }
+    .quiz-actions { display:flex; gap:8px; margin:14px 0 0 46px; flex-wrap:wrap; }
+    .quiz-btn { border:1px solid var(--line); background:var(--surface-2); padding:8px 13px; border-radius:10px; cursor:pointer; font-weight:850; }
+    .quiz-btn:hover { border-color:var(--gold); }
+    .quiz-btn.selected { background:rgba(232,189,88,.13); border-color:var(--gold); }
+    .feedback { margin:12px 0 0 46px; padding:12px; border-radius:12px; display:none; font-size:.88rem; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(87,211,140,.10); border:1px solid rgba(87,211,140,.28); color:var(--green-2); }
+    .feedback.no { background:rgba(255,130,126,.09); border:1px solid rgba(255,130,126,.28); color:#ffc1bf; }
+    html[data-theme="light"] .feedback.no { color:#7c2424; }
+
+    .flash-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .flashcard { min-height:190px; perspective:900px; cursor:pointer; }
+    .flash-inner { position:relative; width:100%; height:100%; min-height:190px; transition:transform .55s cubic-bezier(.2,.7,.2,1); transform-style:preserve-3d; }
+    .flashcard.flipped .flash-inner { transform:rotateY(180deg); }
+    .flash-face { position:absolute; inset:0; backface-visibility:hidden; border:1px solid var(--line); border-radius:18px; background:var(--surface-solid); padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+    .flash-back { transform:rotateY(180deg); background:linear-gradient(145deg,rgba(87,211,140,.12),rgba(232,189,88,.08)),var(--surface-solid); }
+    .flash-face small { color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.12em; }
+    .flash-face h3 { margin:10px 0 0; line-height:1.12; }
+    .flash-face p { margin:8px 0 0; color:var(--muted); }
+    .flash-hint { color:var(--muted); font-size:.74rem; }
+
+    .footer-card { text-align:center; padding:38px; }
+    .footer-card strong { display:block; font-size:1.24rem; }
+    .footer-card p { color:var(--muted); margin:7px auto 0; max-width:720px; }
+    .signature { margin-top:18px; display:inline-flex; align-items:center; gap:10px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface-solid); font-weight:900; }
+    .signature span { color:var(--gold); }
+
+    .toast {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      max-width:min(420px,calc(100vw - 36px));
+      padding:13px 15px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface-solid);
+      box-shadow:var(--shadow);
+      transform:translateY(130%);
+      opacity:0;
+      transition:.28s ease;
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .mobile-menu { display:none; }
+    .hidden-search { display:none !important; }
+
+    @keyframes drift { to { transform:translate3d(3%,2%,0) rotate(3deg); } }
+    @keyframes pulse { 50% { transform:scale(1.05); opacity:.88; } }
+
+    @media (max-width:1100px) {
+      .shell { grid-template-columns:1fr; }
+      .sidebar { position:fixed; left:14px; right:14px; top:calc(var(--header-h) + 10px); height:auto; max-height:calc(100vh - var(--header-h) - 26px); z-index:45; transform:translateY(-130%); opacity:0; transition:.25s ease; }
+      .sidebar.open { transform:translateY(0); opacity:1; }
+      .mobile-menu { display:grid; }
+      .hero-grid { grid-template-columns:1fr; }
+      .soldier-stage { min-height:470px; }
+      .hero::after { background:linear-gradient(180deg,color-mix(in srgb,var(--surface-solid) 94%,transparent) 0 53%,transparent 88%); }
+      .top-progress { display:none; }
+    }
+
+    @media (max-width:800px) {
+      :root { --header-h:64px; }
+      .topbar-inner { width:min(100% - 18px,1500px); }
+      .brand-copy small { max-width:170px; }
+      .shell { width:min(100% - 16px,1500px); padding-top:calc(var(--header-h) + 14px); }
+      .panel-body { padding:20px; }
+      .hero { min-height:auto; }
+      .hero h1 { font-size:clamp(2.45rem,13vw,4.4rem); }
+      .grid-2, .grid-3, .grid-4, .scenario-buttons, .flash-grid { grid-template-columns:1fr; }
+      .compare { grid-template-columns:1fr; }
+      .compare-vs { margin:auto; }
+      .law-box { padding:24px 18px 20px; }
+      .hero-badge { min-width:124px; font-size:.7rem; }
+      .hero-badge strong { font-size:.8rem; }
+      .cheat-table { display:block; overflow-x:auto; }
+    }
+
+    @media (max-width:500px) {
+      .brand-copy strong { font-size:.76rem; }
+      .brand-copy small { display:none; }
+      .hero-actions .btn { width:100%; }
+      .hero-meta { display:grid; grid-template-columns:1fr 1fr; }
+      .pill { justify-content:center; }
+      .soldier-stage { min-height:390px; }
+      .hero-badge.b1 { top:3%; left:0; }
+      .hero-badge.b2 { top:28%; right:0; }
+      .hero-badge.b3 { bottom:18%; left:0; }
+      .hero-badge.b4 { bottom:2%; right:0; }
+      .quiz-actions, .feedback { margin-left:0; }
+      .quiz-q { grid-template-columns:1fr; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.001ms !important; }
+    }
+
+    @media print {
+      :root { --text:#111; --muted:#444; --surface-solid:#fff; --surface:#fff; --surface-2:#f1f1f1; --line:#ccc; --gold:#7c5a00; --green:#1f6e41; }
+      body { background:#fff !important; color:#111; }
+      body::before,.topbar,.sidebar,.soldier-stage,.hero-actions,.quiz-actions,.toast { display:none !important; }
+      .shell { display:block; width:100%; padding:0; }
+      main { padding:0; }
+      .panel,.card,.law-box,.callout,details,.quiz-item,.flash-face,.case-study { box-shadow:none !important; backdrop-filter:none !important; break-inside:avoid; }
+      .hero { min-height:auto; }
+      .hero::before,.hero::after { display:none; }
+      .hero-grid { display:block; }
+      .section { margin-bottom:14px; }
+      .flashcard { min-height:auto; }
+      .flash-inner { transform:none !important; min-height:auto; }
+      .flash-face { position:static; backface-visibility:visible; }
+      .flash-back { transform:none; margin-top:6px; }
+    }
+  
+
+    .hero-badge.b5 { left:2%; bottom:2%; }
+    .hero-badge.b6 { right:1%; top:53%; }
+    .law-box .inciso { display:block; margin-top:12px; padding-left:1.35rem; text-indent:-1.35rem; }
+    .logic-strip { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin-top:18px; padding:16px; border-radius:16px; border:1px dashed rgba(232,189,88,.42); background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.06)); font-weight:900; }
+    .logic-strip .token { padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-solid); color:var(--gold-2); }
+    .logic-strip .arrow { color:var(--green); font-size:1.1rem; }
+    .calendar-demo { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .calendar-demo div { padding:14px 8px; text-align:center; border-radius:14px; border:1px solid var(--line); background:var(--surface-solid); }
+    .calendar-demo strong { display:block; color:var(--gold-2); font-size:1.15rem; }
+    .calendar-demo span { display:block; margin-top:4px; color:var(--muted); font-size:.78rem; }
+    .calendar-demo .start { border-color:rgba(87,211,140,.45); box-shadow:inset 0 0 0 1px rgba(87,211,140,.15); }
+    .split-rule { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; margin-top:18px; }
+    .split-rule .mid { align-self:center; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--gold); font-weight:950; }
+    .rule-card { padding:20px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .rule-card h3 { margin:0 0 7px; }
+    .rule-card p { margin:0; color:var(--muted); }
+    .rule-card strong { color:var(--gold-2); }
+    .decision-flow { display:grid; gap:12px; margin-top:18px; }
+    .decision-flow .step { display:grid; grid-template-columns:48px 1fr; gap:13px; align-items:center; padding:15px; border-radius:16px; border:1px solid var(--line); background:var(--surface-solid); }
+    .decision-flow .n { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#142017; font-weight:950; }
+    .decision-flow h3 { margin:0 0 3px; font-size:.98rem; }
+    .decision-flow p { margin:0; color:var(--muted); font-size:.88rem; }
+    @media (max-width:780px) {
+      .calendar-demo { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .split-rule { grid-template-columns:1fr; }
+      .split-rule .mid { margin:auto; }
+      .hero-badge.b5,.hero-badge.b6 { display:none; }
+    }
+
+    .law-paragraph { display:block; margin-top:12px; }
+    .law-paragraph:first-child { margin-top:0; }
+    .law-amendment { display:block; margin-top:8px; color:var(--muted); font-family:var(--font); font-size:.78rem; font-style:italic; }
+    .revoked-line { display:block; margin-top:12px; padding:10px 12px; border-left:3px solid var(--red); border-radius:8px; background:rgba(255,130,126,.08); font-family:var(--font); color:var(--red); font-weight:900; }
+    .update-banner { margin-top:18px; padding:18px; border-radius:17px; border:1px solid rgba(232,189,88,.35); background:linear-gradient(135deg,rgba(232,189,88,.14),rgba(87,211,140,.08)); }
+    .update-banner strong { display:block; color:var(--gold-2); font-size:1.04rem; margin-bottom:5px; }
+    .update-banner p { margin:0; color:var(--muted); }
+    .stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .stat { padding:18px; border:1px solid var(--line); border-radius:17px; background:var(--surface-solid); text-align:center; }
+    .stat strong { display:block; color:var(--gold-2); font-size:clamp(1.6rem,3vw,2.35rem); line-height:1; }
+    .stat span { display:block; margin-top:8px; color:var(--muted); font-size:.82rem; }
+    .memory-chain { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:18px; padding:18px; border:1px dashed rgba(232,189,88,.42); border-radius:16px; background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.06)); }
+    .memory-chain .step-token { padding:9px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-solid); color:var(--gold-2); font-weight:900; }
+    .memory-chain .arrow { color:var(--green); font-weight:950; }
+    .check-list { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:9px; }
+    .check-list li { position:relative; padding:11px 13px 11px 42px; border:1px solid var(--line); border-radius:13px; background:var(--surface-solid); color:var(--muted); }
+    .check-list li::before { content:'✓'; position:absolute; left:13px; top:10px; width:22px; height:22px; display:grid; place-items:center; border-radius:7px; background:rgba(87,211,140,.12); color:var(--green); font-weight:950; }
+    .source-note { margin-top:18px; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:.82rem; }
+    .ig-highlight { color:var(--gold-2); font-weight:950; letter-spacing:.03em; }
+    .mini-table { width:100%; border-collapse:separate; border-spacing:0; margin-top:18px; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .mini-table th,.mini-table td { padding:13px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    .mini-table th { background:var(--surface-2); color:var(--gold-2); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; }
+    .mini-table td { background:var(--surface-solid); font-size:.88rem; }
+    .mini-table tr:last-child td { border-bottom:0; }
+    @media(max-width:800px){ .stat-grid{grid-template-columns:1fr;} }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar"><div class="topbar-inner">
+  <button aria-expanded="false" aria-label="Abrir navegação" class="icon-btn mobile-menu" id="menuBtn" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  <a class="brand" href="#inicio"><span aria-hidden="true" class="brand-mark"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.3 8.6-7 10-3.7-1.4-7-5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-5"></path></svg></span><span class="brand-copy"><strong>Estatuto PMMA</strong><small>Arts. 121 a 123 • Reserva, convocação e cargo civil</small></span></a>
+  <div class="top-progress" aria-label="Progresso de leitura"><div class="top-progress-row"><span>Progresso</span><strong id="progressText">0%</strong></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+  <div class="toolbar">
+    <button aria-label="Alternar tema" class="icon-btn" id="themeBtn" title="Alternar tema (D)" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"></path></svg></button>
+    <button aria-label="Abrir explicações" class="icon-btn" id="expandBtn" title="Abrir explicações" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"></path></svg></button>
+    <button aria-label="Imprimir material" class="icon-btn" id="printBtn" title="Imprimir (P)" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6z"></path></svg></button>
+  </div>
+</div></header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do material">
+    <div class="sidebar-label">Lei seca imersiva</div><h2>Arts. 121 a 123</h2>
+    <div class="search-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input aria-label="Buscar no material" class="search-input" id="searchInput" placeholder="Buscar palavra ou artigo…" type="search"/></div>
+    <nav><ul class="nav-list">
+      <li><a class="nav-link active" href="#inicio">Visão geral</a></li>
+      <li><a class="nav-link" href="#art121">Art. 121 — suspensão</a></li>
+      <li><a class="nav-link" href="#art122">Art. 122 — convocação</a></li>
+      <li><a class="nav-link" href="#art122efeitos">Art. 122 — efeitos e prazo</a></li>
+      <li><a class="nav-link" href="#art123">Art. 123 — cargo civil</a></li>
+      <li><a class="nav-link" href="#art123efeitos">Art. 123 — efeitos</a></li>
+      <li><a class="nav-link" href="#comparativo">Comparativo estratégico</a></li>
+      <li><a class="nav-link" href="#revisao">Revisão estratégica</a></li>
+      <li><a class="nav-link" href="#quiz">Questões Cebraspe</a></li>
+    </ul></nav>
+    <div class="sidebar-footer"><strong>CURSO PROF. THIAGO OLIVEIRA</strong><br/>Foco total na PMMA<br/><span class="ig-highlight">@PROFTHOLIVEIRA</span><br/><br/>Atalhos: <span class="kbd">/</span> buscar, <span class="kbd">D</span> tema, <span class="kbd">P</span> imprimir.</div>
+  </aside>
+
+  <main id="conteudo">
+    <section class="section panel hero" id="inicio" data-title="Visão geral">
+      <div class="panel-body hero-grid">
+        <div>
+          <div class="eyebrow">Curso Prof. Thiago Oliveira • PMMA</div>
+          <h1>Reserva, convocação e <span>cargo civil</span></h1>
+          <p class="hero-lead">Lei seca integral dos arts. 121 a 123 do Estatuto dos Militares do Maranhão, com leitura guiada, esquemas de memorização, situações práticas e questões no padrão Cebraspe.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#art121">Iniciar leitura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-secondary" href="#quiz">Treinar questões <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></a>
+          </div>
+          <div class="hero-meta">
+            <span class="pill"><b>Arts. 121–123</b> integrais</span>
+            <span class="pill"><b>3</b> artigos</span>
+            <span class="pill"><b>15</b> itens C/E</span>
+            <span class="pill"><b>Foco</b> literalidade</span>
+          </div>
+          <div class="credit-line">Material exclusivo do <strong>Curso Prof. Thiago Oliveira</strong> • <span class="ig-highlight">@PROFTHOLIVEIRA</span></div>
+        </div>
+        <div aria-label="Ilustração de militar operacional" class="soldier-stage">
+<svg aria-labelledby="soldierTitle soldierDesc" class="soldier-svg" role="img" viewbox="0 0 520 640">
+<title id="soldierTitle">Militar operacional em equipamento tático</title><desc id="soldierDesc">Ilustração vetorial de militar da Polícia Militar em posição de prontidão.</desc>
+<defs><lineargradient id="armor" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#244b39"></stop><stop offset=".55" stop-color="#173326"></stop><stop offset="1" stop-color="#0a1711"></stop></lineargradient><filter id="softGlow"><fegaussianblur result="blur" stddeviation="8"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs>
+<ellipse cx="270" cy="590" fill="rgba(0,0,0,.28)" rx="160" ry="24"></ellipse><path d="M198 104c17-42 116-52 154 3l11 45-19 8-8-33c-27-27-88-27-116 0l-8 33-24-8z" fill="url(#armor)" stroke="#e8bd58" stroke-width="4"></path><path d="M211 127c34-23 91-23 125 0l-8 70c-18 23-39 34-56 34-18 0-41-12-57-35z" fill="#17291f" stroke="#e8bd58" stroke-width="3"></path><path d="M223 151h101l-7 31h-86z" fill="#07120d" stroke="#57d38c" stroke-width="3"></path><path d="M246 194h54l-5 37h-43z" fill="#c79556" opacity=".72"></path><path d="M215 224l-45 42-24 128 42 21 26-90 14 115h94l15-116 25 91 43-21-28-128-45-42-22 31h-73z" fill="url(#armor)" stroke="#e8bd58" stroke-width="4"></path><path d="M226 248h91l15 171h-120z" fill="#1d3b2c" stroke="#57d38c" stroke-width="3"></path><path d="M238 273h68v52h-68z" fill="#10261c" stroke="#e8bd58" stroke-width="3"></path><path d="M248 290h48M248 305h48" stroke="#57d38c" stroke-linecap="round" stroke-width="4"></path><path d="M212 339h122M222 362h102M227 386h92" stroke="#315c46" stroke-linecap="round" stroke-width="8"></path><path d="M150 297l-37 24-18 129 35 8 26-94 39 5 5-72zM364 296l44 32 14 125-36 7-25-93-42 5-7-73z" fill="url(#armor)" stroke="#e8bd58" stroke-width="4"></path><path d="M116 443l43-8 10 34-42 14zM384 436l42 8-12 35-41-13z" fill="#101f18" stroke="#57d38c" stroke-width="3"></path><path d="M216 417h108l32 167h-55l-31-117-25 117h-57z" fill="#12251b" stroke="#e8bd58" stroke-width="4"></path><path d="M201 580h57l-8 31h-83l5-17zM297 580h57l28 14 5 17h-84z" fill="#07120d" stroke="#e8bd58" stroke-width="4"></path><g transform="rotate(-13 282 343)"><rect fill="#08130e" height="24" rx="8" stroke="#e8bd58" stroke-width="3" width="286" x="116" y="330"></rect><rect fill="#1e4030" height="18" rx="5" stroke="#57d38c" stroke-width="3" width="72" x="195" y="316"></rect><path d="M402 333h46v17h-46zM127 352l-37 40 47 8 25-47z" fill="#0c1c14" stroke="#e8bd58" stroke-width="3"></path><path d="M289 354l21 55h27l-12-58z" fill="#0b1b13" stroke="#57d38c" stroke-width="3"></path></g><circle cx="272" cy="156" fill="#ffdf88" filter="url(#softGlow)" r="6"></circle>
+</svg>
+<div class="hero-badge b1"><strong>Art. 121</strong>Suspensão da transferência</div><div class="hero-badge b2"><strong>Art. 122</strong>Convocação transitória</div><div class="hero-badge b3"><strong>§§ 1º–3º</strong>Direitos, prazo e vedação</div><div class="hero-badge b4"><strong>Art. 123</strong>Reserva não remunerada</div>
+</div>
+      </div>
+    </section>
+
+    <section class="section panel" id="art121" data-title="Art. 121 — suspensão da transferência">
+      <div class="panel-body"><div class="section-heading"><span class="index">Art. 121</span><h2>Suspensão da transferência para a reserva remunerada</h2><p>O dispositivo prevê situações excepcionais nas quais a transferência poderá ser suspensa.</p></div>
+        <div class="law-box"><strong>Art. 121</strong> - A transferência do militar para a reserva remunerada <mark>poderá ser suspensa</mark> em caso de <mark>declaração de guerra</mark>, <mark>estado de sítio</mark>, <mark>estado de emergência</mark> ou <mark>grave perturbação da ordem pública</mark>, ou, ainda, em caso de <mark>mobilização das Polícias Militares</mark>.</div>
+        <div class="grid-3" style="margin-top:18px">
+          <article class="card"><div class="card-icon">1</div><h3>Natureza</h3><p>A lei utiliza “poderá”, indicando possibilidade de suspensão.</p></article>
+          <article class="card"><div class="card-icon">5</div><h3>Hipóteses</h3><p>Guerra, sítio, emergência, grave perturbação da ordem pública e mobilização.</p></article>
+          <article class="card"><div class="card-icon">RR</div><h3>Objeto</h3><p>O que pode ser suspenso é a transferência para a reserva remunerada.</p></article>
+        </div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Pegadinha de literalidade</h3><p>A lei não diz que a transferência será obrigatoriamente suspensa. O verbo utilizado é <strong>“poderá”</strong>.</p></div></div>
+        <div class="memory-chain"><span class="step-token">SITUAÇÃO EXCEPCIONAL</span><span class="arrow">→</span><span class="step-token">POSSIBILIDADE DE SUSPENSÃO</span><span class="arrow">→</span><span class="step-token">TRANSFERÊNCIA À RESERVA REMUNERADA</span></div>
+      </div>
+    </section>
+
+    <section class="section panel" id="art122" data-title="Art. 122 — convocação transitória">
+      <div class="panel-body"><div class="section-heading"><span class="index">Art. 122 • Caput e incisos</span><h2>Convocação da reserva remunerada para o serviço ativo</h2><p>A convocação tem caráter transitório, depende de aceitação voluntária e é formalizada por ato do Governador.</p></div>
+        <div class="law-box"><span class="law-paragraph"><strong>Art. 122</strong> - O servidor militar da reserva remunerada poderá ser convocado para o serviço ativo de <mark>caráter transitório</mark> e mediante <mark>aceitação voluntária</mark>, por <mark>ato do Governador do Estado</mark>, quando:</span><span class="law-paragraph"><strong>I</strong> - para prestar <mark>serviços técnicos especializados</mark>;</span><span class="law-paragraph"><strong>II</strong> - para compor <mark>Conselho de Justificação</mark>, se não houver no serviço ativo militar em situação hierárquica compatível com a do oficial envolvido.</span></div>
+        <div class="grid-3" style="margin-top:18px">
+          <article class="card"><div class="card-icon">V</div><h3>Voluntariedade</h3><p>A aceitação do militar da reserva remunerada deve ser voluntária.</p></article>
+          <article class="card"><div class="card-icon">G</div><h3>Autoridade</h3><p>A convocação ocorre por ato do Governador do Estado.</p></article>
+          <article class="card"><div class="card-icon">T</div><h3>Caráter</h3><p>O retorno ao serviço ativo é transitório, e não definitivo.</p></article>
+        </div>
+        <div class="compare" style="margin-top:18px">
+          <div class="compare-card"><span class="tag">Hipótese I</span><h3>Serviços técnicos especializados</h3><p>A convocação pode ocorrer para a prestação de atividade técnica especializada.</p></div>
+          <div class="compare-vs">OU</div>
+          <div class="compare-card gold"><span class="tag">Hipótese II</span><h3>Conselho de Justificação</h3><p>Somente se não houver militar da ativa em situação hierárquica compatível com a do oficial envolvido.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" id="art122efeitos" data-title="Art. 122 — direitos, prazo e vedação">
+      <div class="panel-body"><div class="section-heading"><span class="index">Art. 122 • §§ 1º a 3º</span><h2>Direitos, duração e limites da convocação</h2><p>Os parágrafos disciplinam a situação funcional do convocado e impõem limites objetivos.</p></div>
+        <div class="law-box"><span class="law-paragraph"><strong>§ 1º</strong> - O militar convocado terá os <mark>direitos e deveres dos da ativa</mark> de igual situação hierárquica, exceto quanto à <mark>promoção</mark>, que não concorrerá, e contará como acréscimo esse tempo de serviço.</span><span class="law-paragraph"><strong>§ 2º</strong> - A convocação de que trata este artigo terá a duração necessária ao cumprimento da missão que a ele deu origem, não podendo exceder a <mark>06 (seis) meses</mark>, e será precedida de <mark>inspeção de saúde</mark>.</span><span class="law-paragraph"><strong>§ 3º</strong> - É vedada a convocação de militar da reserva para exercer qualquer cargo ou função de <mark>comando ou chefia</mark>, previstos nos Quadros de Organização da Polícia Militar.</span></div>
+        <div class="stat-grid"><div class="stat"><strong>6 meses</strong><span>limite máximo da convocação</span></div><div class="stat"><strong>Antes</strong><span>inspeção de saúde precede a convocação</span></div><div class="stat"><strong>Vedado</strong><span>comando ou chefia nos Quadros de Organização</span></div></div>
+        <div class="callout success" style="margin-top:16px"><div class="callout-icon">✓</div><div><h3>Direitos e deveres</h3><p>O convocado assume direitos e deveres equivalentes aos da ativa de igual situação hierárquica e conta o período como acréscimo de tempo de serviço.</p></div></div>
+        <div class="callout alert"><div class="callout-icon">!</div><div><h3>Exceção expressa</h3><p>O militar convocado <strong>não concorre à promoção</strong>.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section panel" id="art123" data-title="Art. 123 — cargo público civil permanente">
+      <div class="panel-body"><div class="section-heading"><span class="index">Art. 123 • Caput</span><h2>Aceitação de cargo público civil permanente</h2><p>O dispositivo cuida do militar da ativa que assume vínculo público civil de natureza permanente.</p></div>
+        <div class="law-box"><strong>Art. 123</strong> - O servidor militar da ativa que aceitar <mark>cargo público civil permanente</mark> será transferido para a <mark>reserva não remunerada</mark>.</div>
+        <div class="memory-chain"><span class="step-token">MILITAR DA ATIVA</span><span class="arrow">→</span><span class="step-token">CARGO CIVIL PERMANENTE</span><span class="arrow">→</span><span class="step-token">RESERVA NÃO REMUNERADA</span></div>
+        <div class="grid-3" style="margin-top:18px"><article class="card"><div class="card-icon">A</div><h3>Situação inicial</h3><p>O destinatário da regra é o servidor militar que ainda está na ativa.</p></article><article class="card"><div class="card-icon">C</div><h3>Novo cargo</h3><p>O cargo aceito deve ser público, civil e permanente.</p></article><article class="card"><div class="card-icon">0</div><h3>Efeito</h3><p>A transferência ocorre para a reserva não remunerada.</p></article></div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Não confunda</h3><p>A simples aprovação em concurso não aparece como marco no artigo. O § 2º estabelece que os efeitos contam da <strong>data da posse</strong> no novo cargo.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section panel" id="art123efeitos" data-title="Art. 123 — remuneração e ato">
+      <div class="panel-body"><div class="section-heading"><span class="index">Art. 123 • §§ 1º e 2º</span><h2>Ausência de remuneração e efeitos a partir da posse</h2><p>Os parágrafos definem o efeito financeiro, a autoridade competente e o marco temporal.</p></div>
+        <div class="law-box"><span class="law-paragraph"><strong>§ 1º</strong> - O militar transferido para a reserva nas condições previstas neste artigo <mark>não fará jus à remuneração</mark>.</span><span class="law-paragraph"><strong>§ 2º</strong> - A passagem do militar para a reserva nos termos deste artigo será efetuada por <mark>ato do Governador</mark>, a contar da <mark>data de posse do novo cargo</mark> em que o militar for investido.</span></div>
+        <div class="timeline" style="margin-top:18px">
+          <div class="timeline-item"><div class="timeline-dot">1</div><div class="timeline-content"><h3>Aprovação e nomeação</h3><p>São etapas anteriores, mas o artigo fixa como marco dos efeitos a posse.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">2</div><div class="timeline-content"><h3>Posse no novo cargo</h3><p>A partir dessa data são contados os efeitos da passagem para a reserva.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">3</div><div class="timeline-content"><h3>Ato do Governador</h3><p>A passagem para a reserva não remunerada é formalizada pelo Governador.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">4</div><div class="timeline-content"><h3>Sem remuneração militar</h3><p>O militar não faz jus à remuneração na reserva prevista pelo art. 123.</p></div></div>
+        </div>
+        <div class="case-study" style="margin-top:20px">
+          <div class="case-head"><div><h3>Simulador de enquadramento</h3><p>Escolha uma situação e identifique o dispositivo aplicável.</p></div><span class="case-tag">Treino rápido</span></div>
+          <div class="case-body"><div class="scenario-buttons">
+            <button class="scenario-btn" type="button" data-scenario="aprovacao"><strong>Aprovação em concurso</strong><span>Militar aprovado, mas ainda sem posse no cargo civil.</span></button>
+            <button class="scenario-btn" type="button" data-scenario="posse"><strong>Posse em cargo permanente</strong><span>Militar da ativa assume novo cargo público civil efetivo.</span></button>
+            <button class="scenario-btn" type="button" data-scenario="tecnico"><strong>Serviço técnico</strong><span>Militar da reserva remunerada aceita convocação transitória.</span></button>
+            <button class="scenario-btn" type="button" data-scenario="chefia"><strong>Convocação para chefia</strong><span>Reserva remunerada é chamada para cargo de comando.</span></button>
+          </div><div class="scenario-result" id="scenarioResult"><small>Resultado</small><h3>Selecione uma situação</h3><p>O enquadramento aparecerá aqui com o artigo de referência.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" id="comparativo" data-title="Comparativo estratégico">
+      <div class="panel-body"><div class="section-heading"><span class="index">NÃO CONFUNDA</span><h2>Três regras distintas em sequência</h2><p>Os artigos tratam de situações diferentes e a banca pode trocar sujeito, autoridade ou efeito.</p></div>
+        <table class="mini-table"><thead><tr><th>Dispositivo</th><th>Sujeito</th><th>Regra central</th><th>Ponto decisivo</th></tr></thead><tbody>
+          <tr><td><strong>Art. 121</strong></td><td>Militar em processo de transferência</td><td>Possibilidade de suspensão da transferência à reserva remunerada</td><td>Situações excepcionais previstas na lei</td></tr>
+          <tr><td><strong>Art. 122</strong></td><td>Militar da reserva remunerada</td><td>Convocação transitória para o serviço ativo</td><td>Aceitação voluntária e ato do Governador</td></tr>
+          <tr><td><strong>Art. 123</strong></td><td>Militar da ativa</td><td>Transferência para reserva não remunerada</td><td>Posse em cargo público civil permanente</td></tr>
+        </tbody></table>
+        <div class="formula">121 = SUSPENSÃO • 122 = CONVOCAÇÃO TRANSITÓRIA • 123 = RESERVA NÃO REMUNERADA</div>
+      </div>
+    </section>
+
+    <section class="section panel" id="revisao" data-title="Revisão estratégica">
+      <div class="panel-body"><div class="section-heading"><span class="index">MEMORIZAÇÃO</span><h2>Pontos que mais geram troca em prova</h2><p>Revisão direta da literalidade, sem substituir a leitura integral dos dispositivos.</p></div>
+        <table class="mini-table"><thead><tr><th>Ponto</th><th>Regra vigente</th><th>Referência</th></tr></thead><tbody>
+          <tr><td>Suspensão</td><td>A transferência para a reserva remunerada poderá ser suspensa nas hipóteses legais.</td><td>Art. 121</td></tr>
+          <tr><td>Convocado</td><td>Servidor militar da reserva remunerada.</td><td>Art. 122</td></tr>
+          <tr><td>Aceitação</td><td>Voluntária.</td><td>Art. 122, caput</td></tr>
+          <tr><td>Autoridade</td><td>Governador do Estado.</td><td>Arts. 122 e 123, § 2º</td></tr>
+          <tr><td>Prazo</td><td>Duração necessária, limitada a seis meses.</td><td>Art. 122, § 2º</td></tr>
+          <tr><td>Promoção</td><td>O convocado não concorre à promoção.</td><td>Art. 122, § 1º</td></tr>
+          <tr><td>Comando ou chefia</td><td>Vedados ao militar da reserva convocado.</td><td>Art. 122, § 3º</td></tr>
+          <tr><td>Cargo civil permanente</td><td>Reserva não remunerada.</td><td>Art. 123</td></tr>
+          <tr><td>Marco temporal</td><td>Data da posse no novo cargo.</td><td>Art. 123, § 2º</td></tr>
+        </tbody></table>
+        <div class="source-note"><strong>Controle do material:</strong> lei seca dos arts. 121 a 123 preservada integralmente e organizada para leitura, memorização e treino no padrão Cebraspe.</div>
+      </div>
+    </section>
+
+    <section class="section panel" id="quiz" data-title="Questões Cebraspe">
+      <div class="panel-body"><div class="section-heading"><span class="index">TREINO FINAL</span><h2>Questões imersivas — certo ou errado</h2><p>Julgue cada assertiva conforme a literalidade dos arts. 121 a 123. O comentário apresenta o dispositivo de referência.</p></div>
+        <div class="quiz-toolbar"><div class="score">Pontuação: <strong id="scoreValue">0</strong>/15</div><button class="btn btn-secondary" id="resetQuiz" type="button">Reiniciar</button></div><div class="quiz-list" id="quizList"></div>
+        <details style="margin-top:18px"><summary>Flashcards de memorização</summary><div class="details-content"><div class="flash-grid">
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Art. 121 usa “poderá” ou “deverá”?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Poderá ser suspensa.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Quem pode ser convocado pelo art. 122?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Servidor militar da reserva remunerada.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>A aceitação é obrigatória?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Não. É voluntária.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Prazo máximo da convocação?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Seis meses.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Convocado concorre à promoção?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Não.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Cargo civil permanente gera qual reserva?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Reserva não remunerada, com efeitos desde a posse.</h3></div></div></article>
+        </div></div></details>
+      </div>
+    </section>
+
+    <section class="section panel" id="encerramento" data-title="Conclusão"><div class="footer-card"><strong>Arts. 121 a 123 concluídos</strong><p>Lei seca integral, organizada para leitura, memorização e resolução de questões da PMMA.</p><div class="signature">Curso Prof. <span>Thiago Oliveira</span> • <span class="ig-highlight">@PROFTHOLIVEIRA</span></div></div></section>
+  </main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+<script>
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const toast = $('#toast');
+  const storage = { get(key){try{return localStorage.getItem(key)}catch{return null}}, set(key,value){try{localStorage.setItem(key,value)}catch{}}, remove(key){try{localStorage.removeItem(key)}catch{}} };
+  function showToast(message){ toast.textContent=message; toast.classList.add('show'); clearTimeout(showToast.t); showToast.t=setTimeout(()=>toast.classList.remove('show'),2100); }
+  const savedTheme=storage.get('pmma-estatuto-121-123-theme'); if(savedTheme) root.dataset.theme=savedTheme;
+  function toggleTheme(){ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'; storage.set('pmma-estatuto-121-123-theme',root.dataset.theme); showToast(root.dataset.theme==='dark'?'Tema escuro ativado':'Tema claro ativado'); }
+  $('#themeBtn').addEventListener('click',toggleTheme);
+  const sidebar=$('#sidebar'), menuBtn=$('#menuBtn');
+  menuBtn.addEventListener('click',()=>{const open=sidebar.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',String(open));});
+  $$('.nav-link').forEach(link=>link.addEventListener('click',()=>{sidebar.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+  function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;const pct=max>0?Math.min(100,Math.max(0,scrollY/max*100)):0;$('#progressBar').style.width=pct+'%';$('#progressText').textContent=Math.round(pct)+'%';}
+  addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+  const sections=$$('.section[id]'), navLinks=$$('.nav-link');
+  const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+visible.target.id));},{rootMargin:'-28% 0px -58% 0px',threshold:[0,.15,.4]});sections.forEach(section=>observer.observe(section));
+  const searchInput=$('#searchInput');searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLowerCase();sections.forEach((section,index)=>{if(index===0)return;section.classList.toggle('hidden-search',!!q&&!section.textContent.toLowerCase().includes(q));});});
+  $('#expandBtn').addEventListener('click',()=>{const items=$$('details');const shouldOpen=items.some(item=>!item.open);items.forEach(item=>item.open=shouldOpen);showToast(shouldOpen?'Explicações abertas':'Explicações recolhidas');});
+  $('#printBtn').addEventListener('click',()=>window.print());
+
+  const scenarioData = {
+    aprovacao: {title:'Ainda não é o marco do art. 123', text:'A simples aprovação não é o marco temporal indicado pelo Estatuto. O art. 123, § 2º, conta os efeitos da data da posse no novo cargo.'},
+    posse: {title:'Art. 123 — reserva não remunerada', text:'O militar da ativa que aceita cargo público civil permanente é transferido para a reserva não remunerada, por ato do Governador, com efeitos desde a posse.'},
+    tecnico: {title:'Art. 122 — convocação transitória', text:'O militar da reserva remunerada pode ser convocado, mediante aceitação voluntária e ato do Governador, para prestar serviços técnicos especializados.'},
+    chefia: {title:'Vedação do art. 122, § 3º', text:'É vedada a convocação de militar da reserva para exercer cargo ou função de comando ou chefia previstos nos Quadros de Organização da PM.'}
+  };
+  $$('.scenario-btn').forEach(btn=>btn.addEventListener('click',()=>{$$('.scenario-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const data=scenarioData[btn.dataset.scenario];$('#scenarioResult').innerHTML=`<small>Enquadramento</small><h3>${data.title}</h3><p>${data.text}</p>`;}));
+
+  const quizData = [
+    {q:'A transferência do militar para a reserva remunerada poderá ser suspensa em caso de declaração de guerra, estado de sítio, estado de emergência, grave perturbação da ordem pública ou mobilização das Polícias Militares.',a:true,e:'Certo. Art. 121: todas essas hipóteses estão expressamente previstas.'},
+    {q:'Configurada uma das hipóteses do art. 121, a suspensão da transferência para a reserva remunerada será obrigatória.',a:false,e:'Errado. Art. 121 utiliza a expressão “poderá ser suspensa”, e não “será suspensa”.'},
+    {q:'A mobilização das Polícias Militares constitui hipótese legal de suspensão da transferência do militar para a reserva remunerada.',a:true,e:'Certo. Art. 121.'},
+    {q:'O servidor militar da reserva não remunerada poderá ser convocado nos termos do art. 122 para serviço ativo de caráter transitório.',a:false,e:'Errado. Art. 122 refere-se expressamente ao servidor militar da reserva remunerada.'},
+    {q:'A convocação prevista no art. 122 depende de aceitação voluntária e de ato do Governador do Estado.',a:true,e:'Certo. Art. 122, caput.'},
+    {q:'O militar da reserva remunerada poderá ser convocado para prestar serviços técnicos especializados.',a:true,e:'Certo. Art. 122, I.'},
+    {q:'A convocação para compor Conselho de Justificação independe da existência de militar da ativa em situação hierárquica compatível.',a:false,e:'Errado. Art. 122, II: a convocação pressupõe que não haja militar da ativa em situação hierárquica compatível com a do oficial envolvido.'},
+    {q:'O militar convocado terá os direitos e deveres dos da ativa de igual situação hierárquica e poderá concorrer normalmente à promoção.',a:false,e:'Errado. Art. 122, § 1º: ele não concorrerá à promoção.'},
+    {q:'O tempo de serviço prestado durante a convocação será contado como acréscimo.',a:true,e:'Certo. Art. 122, § 1º.'},
+    {q:'A convocação terá a duração necessária ao cumprimento da missão, mas não poderá exceder seis meses.',a:true,e:'Certo. Art. 122, § 2º.'},
+    {q:'A inspeção de saúde será realizada após o término da convocação.',a:false,e:'Errado. Art. 122, § 2º: a convocação será precedida de inspeção de saúde.'},
+    {q:'É permitida a convocação de militar da reserva para exercer função de chefia, desde que o período não ultrapasse seis meses.',a:false,e:'Errado. Art. 122, § 3º: a convocação para comando ou chefia é vedada.'},
+    {q:'O militar da ativa que aceitar cargo público civil permanente será transferido para a reserva não remunerada.',a:true,e:'Certo. Art. 123, caput.'},
+    {q:'O militar transferido com fundamento no art. 123 continuará fazendo jus à remuneração militar até a publicação do ato do Governador.',a:false,e:'Errado. Art. 123, § 1º, determina que ele não fará jus à remuneração; o § 2º fixa os efeitos desde a posse.'},
+    {q:'A passagem para a reserva prevista no art. 123 será efetuada por ato do Governador, a contar da data da posse do novo cargo.',a:true,e:'Certo. Art. 123, § 2º.'}
+  ];
+
+  const quizList=$('#quizList');let quizState=JSON.parse(storage.get('pmma-estatuto-121-123-quiz')||'{}');
+  function renderQuiz(){quizList.innerHTML=quizData.map((item,i)=>{const answer=quizState[i],answered=answer!==undefined,correct=answered&&answer===item.a;return `<article class="quiz-item" data-index="${i}"><div class="quiz-q"><span class="quiz-num">${String(i+1).padStart(2,'0')}</span><p>${item.q}</p></div><div class="quiz-actions"><button class="quiz-btn ${answer===true?'selected':''}" type="button" data-value="true">CERTO</button><button class="quiz-btn ${answer===false?'selected':''}" type="button" data-value="false">ERRADO</button></div><div class="feedback ${answered?'show':''} ${correct?'ok':'no'}">${answered?(correct?'✓ Correto. ':'✕ Revise. ')+item.e:''}</div></article>`;}).join('');
+    $$('.quiz-btn',quizList).forEach(button=>button.addEventListener('click',event=>{const item=event.target.closest('.quiz-item');quizState[Number(item.dataset.index)]=event.target.dataset.value==='true';storage.set('pmma-estatuto-121-123-quiz',JSON.stringify(quizState));renderQuiz();}));
+    const score=quizData.reduce((sum,item,i)=>sum+(quizState[i]===item.a?1:0),0);$('#scoreValue').textContent=score;if(Object.keys(quizState).length===quizData.length&&score===quizData.length)showToast('Excelente: 15 de 15!');}
+  $('#resetQuiz').addEventListener('click',()=>{quizState={};storage.remove('pmma-estatuto-121-123-quiz');renderQuiz();showToast('Questões reiniciadas');});renderQuiz();
+  $$('.flashcard').forEach(card=>{const flip=()=>card.classList.toggle('flipped');card.addEventListener('click',flip);card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();flip();}});});
+  addEventListener('keydown',event=>{if(event.target.matches('input,textarea,select'))return;if(event.key==='/'){event.preventDefault();searchInput.focus();}if(event.key.toLowerCase()==='d')toggleTheme();if(event.key.toLowerCase()==='p'){event.preventDefault();window.print();}if(event.key==='Escape'){sidebar.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}});
+</script>
+</body>
+</html>
